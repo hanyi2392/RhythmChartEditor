@@ -1,0 +1,12 @@
+ Models/
+│   ├── Note.cs          — NoteType enum (12종) + Lane computed property
+│   ├── TimingPoint.cs   — BPM 타이밍
+│   └── Chart.cs         — JSON 저장 단위
+├── Services/
+│   ├── AudioService.cs  — NAudio 재생 + 파형 계산
+│   └── ChartService.cs  — JSON 저장/로드
+├── Controls/
+│   └── NoteEditorControl.cs — 커스텀 렌더링 (OnRender)
+├── ViewModels/
+│   └── MainViewModel.cs — MVVM + 12키 바인딩
+└── MainWindow.xaml/.cs  — 다크테마 UI

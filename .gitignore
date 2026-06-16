@@ -1,0 +1,6 @@
+.env
+.env.local
+*.env
+config/secrets.yml
+appsettings.local.json
+bin/

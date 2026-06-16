@@ -1,0 +1,133 @@
+using System.Windows;
+using System.Windows.Input;
+using RhythmChartEditor.Controls;
+using RhythmChartEditor.Models;
+using RhythmChartEditor.ViewModels;
+
+namespace RhythmChartEditor;
+
+public partial class MainWindow : Window
+{
+    private readonly MainViewModel _vm;
+    private bool _seekerDragging;
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        _vm = new MainViewModel();
+        DataContext = _vm;
+
+        // Populate key binding list in left panel
+        KeyBindingList.ItemsSource = new[]
+        {
+            new { Key = "Q",   Color = "#FFE632", Label = "HiHat"  },
+            new { Key = "W",   Color = "#FF8C32", Label = "Crash1" },
+            new { Key = "E",   Color = "#FF5032", Label = "Crash2" },
+            new { Key = "R",   Color = "#C8C832", Label = "Ride"   },
+            new { Key = "T",   Color = "#FFFF96", Label = "Bell"   },
+            new { Key = "Y",   Color = "#50A0FF", Label = "HiTom"  },
+            new { Key = "U",   Color = "#3278DC", Label = "LowTom" },
+            new { Key = "F",   Color = "#FF6464", Label = "Snare"  },
+            new { Key = "G",   Color = "#DC3C3C", Label = "Rim"    },
+            new { Key = "V",   Color = "#3CD278", Label = "Floor"  },
+            new { Key = "Spc", Color = "#B45AFF", Label = "Kick"   },
+            new { Key = "B",   Color = "#823CC8", Label = "Foot"   },
+        };
+
+        // Sync seek slider from ViewModel
+        _vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(_vm.CurrentTime) && !_seekerDragging)
+            {
+                SeekSlider.Value = _vm.CurrentTime;
+                AutoScrollToPlayhead();
+            }
+        };
+    }
+
+    private void AutoScrollToPlayhead()
+    {
+        if (!_vm.IsPlaying) return;
+        double x = _vm.CurrentTime * _vm.PixelsPerSecond + 70; // HeaderW offset
+        double viewW = EditorScroll.ActualWidth;
+        double offset = x - viewW * 0.35;
+        EditorScroll.ScrollToHorizontalOffset(Math.Max(0, offset));
+    }
+
+    private void Window_KeyDown(object sender, KeyEventArgs e)
+    {
+        // Recording key input
+        if (_vm.IsRecording)
+        {
+            _vm.HandleRecordingKey(e.Key);
+            e.Handled = true;
+            return;
+        }
+
+        // Global shortcuts
+        switch (e.Key)
+        {
+            case Key.Space when e.KeyboardDevice.Modifiers == ModifierKeys.None:
+                _vm.PlayPauseCommand.Execute(null);
+                e.Handled = true;
+                break;
+            case Key.S when e.KeyboardDevice.Modifiers == ModifierKeys.Control:
+                _vm.SaveCommand.Execute(null);
+                e.Handled = true;
+                break;
+            case Key.O when e.KeyboardDevice.Modifiers == ModifierKeys.Control:
+                _vm.OpenCommand.Execute(null);
+                e.Handled = true;
+                break;
+            case Key.N when e.KeyboardDevice.Modifiers == ModifierKeys.Control:
+                _vm.NewCommand.Execute(null);
+                e.Handled = true;
+                break;
+        }
+    }
+
+    private void NoteEditor_NoteAdded(object sender, NoteEventArgs e)
+    {
+        // Override type with the currently selected type from the panel
+        e.Note.Type = _vm.SelectedNoteType;
+        _vm.AddNote(e.Note);
+    }
+
+    private void NoteEditor_NoteRemoved(object sender, NoteEventArgs e)
+    {
+        _vm.RemoveNote(e.Note);
+    }
+
+    private void NoteEditor_TimeSeekRequested(object sender, double time)
+    {
+        _vm.SeekTo(time);
+    }
+
+    private void AddTimingPoint_Click(object sender, RoutedEventArgs e)
+    {
+        _vm.TimingPoints.Add(new TimingPoint
+        {
+            Time = Math.Round(_vm.CurrentTime, 3),
+            Bpm = _vm.TimingPoints.Count > 0 ? _vm.TimingPoints[^1].Bpm : 120,
+            Meter = 4
+        });
+    }
+
+    private void SeekSlider_ValueChanged(object sender, System.Windows.RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (Mouse.LeftButton == MouseButtonState.Pressed)
+        {
+            _seekerDragging = true;
+            _vm.SeekTo(e.NewValue);
+        }
+        else
+        {
+            _seekerDragging = false;
+        }
+    }
+
+    private void EditorScroll_ScrollChanged(object sender, System.Windows.Controls.ScrollChangedEventArgs e)
+    {
+        // Nothing extra needed — auto-scroll is driven by property change
+    }
+}
