@@ -62,6 +62,9 @@ public class MainViewModel : INotifyPropertyChanged
     private NoteType _selectedNoteType = NoteType.HiHat;
     public NoteType SelectedNoteType { get => _selectedNoteType; set { _selectedNoteType = value; OnPropertyChanged(); } }
 
+    private bool _autoScroll = true;
+    public bool AutoScroll { get => _autoScroll; set { _autoScroll = value; OnPropertyChanged(); } }
+
     private string _statusMessage = "준비";
     public string StatusMessage { get => _statusMessage; set { _statusMessage = value; OnPropertyChanged(); } }
 

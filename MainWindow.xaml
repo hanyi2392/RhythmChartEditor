@@ -205,7 +205,12 @@
                 <TextBlock Text="스냅 1/" Foreground="#AAA" VerticalAlignment="Center" Margin="0,0,2,0"/>
                 <ComboBox ItemsSource="{Binding SnapDivisions}"
                           SelectedItem="{Binding SnapDivision}"
-                          Width="55" VerticalAlignment="Center" Margin="0,0,4,0" Foreground="Black"/>
+                          Width="55" VerticalAlignment="Center" Margin="0,0,12,0" Foreground="Black"/>
+
+                <Rectangle Fill="#444" Width="1" Margin="0,0,12,0"/>
+
+                <CheckBox Content="자동 스크롤" IsChecked="{Binding AutoScroll}"
+                          Foreground="#AAA" VerticalAlignment="Center" Cursor="Hand"/>
             </WrapPanel>
         </Border>
 
@@ -333,7 +338,9 @@
                                 Minimum="0" Maximum="{Binding Duration}"
                                 VerticalAlignment="Center"
                                 Foreground="#5577FF"
-                                ValueChanged="SeekSlider_ValueChanged"/>
+                                ValueChanged="SeekSlider_ValueChanged"
+                                GotMouseCapture="SeekSlider_GotMouseCapture"
+                                LostMouseCapture="SeekSlider_LostMouseCapture"/>
                         <TextBlock Grid.Column="2" Foreground="#555" FontFamily="Consolas" FontSize="12"
                                    VerticalAlignment="Center" Margin="10,0,0,0"
                                    Text="{Binding Duration, StringFormat={}{0:F0}s}"/>

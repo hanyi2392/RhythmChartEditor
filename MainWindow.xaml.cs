@@ -10,6 +10,7 @@ public partial class MainWindow : Window
 {
     private readonly MainViewModel _vm;
     private bool _seekerDragging;
+    private bool _isAutoScrolling;
 
     public MainWindow()
     {
@@ -47,10 +48,11 @@ public partial class MainWindow : Window
 
     private void AutoScrollToPlayhead()
     {
-        if (!_vm.IsPlaying) return;
+        if (!_vm.AutoScroll || !_vm.IsPlaying) return;
         double x = _vm.CurrentTime * _vm.PixelsPerSecond + 70; // HeaderW offset
         double viewW = EditorScroll.ActualWidth;
         double offset = x - viewW * 0.35;
+        _isAutoScrolling = true;
         EditorScroll.ScrollToHorizontalOffset(Math.Max(0, offset));
     }
 
@@ -113,21 +115,30 @@ public partial class MainWindow : Window
         });
     }
 
+    private void SeekSlider_GotMouseCapture(object sender, MouseEventArgs e)
+    {
+        _seekerDragging = true;
+    }
+
+    private void SeekSlider_LostMouseCapture(object sender, MouseEventArgs e)
+    {
+        _seekerDragging = false;
+    }
+
     private void SeekSlider_ValueChanged(object sender, System.Windows.RoutedPropertyChangedEventArgs<double> e)
     {
-        if (Mouse.LeftButton == MouseButtonState.Pressed)
-        {
-            _seekerDragging = true;
+        if (_seekerDragging)
             _vm.SeekTo(e.NewValue);
-        }
-        else
-        {
-            _seekerDragging = false;
-        }
     }
 
     private void EditorScroll_ScrollChanged(object sender, System.Windows.Controls.ScrollChangedEventArgs e)
     {
-        // Nothing extra needed — auto-scroll is driven by property change
+        if (_isAutoScrolling)
+        {
+            _isAutoScrolling = false;
+            return;
+        }
+        if (_vm.AutoScroll && _vm.IsPlaying)
+            AutoScrollToPlayhead();
     }
 }

@@ -30,3 +30,4 @@ D:\StudioProjects\2026\RhythmChartEditor\obj\Debug\net10.0-windows\RhythmChartEd
 D:\StudioProjects\2026\RhythmChartEditor\obj\Debug\net10.0-windows\RhythmChartEditor.genruntimeconfig.cache
 D:\StudioProjects\2026\RhythmChartEditor\obj\Debug\net10.0-windows\ref\RhythmChartEditor.dll
 D:\StudioProjects\2026\RhythmChartEditor\bin\Debug\net10.0-windows\TagLibSharp.dll
+D:\StudioProjects\2026\RhythmChartEditor\obj\Debug\net10.0-windows\RhythmChartEditor.sourcelink.json
