@@ -122,6 +122,9 @@ public class MainViewModel : INotifyPropertyChanged
             });
         };
 
+        Notes.CollectionChanged += (_, _) => SyncNotesToChart();
+        TimingPoints.CollectionChanged += (_, _) => SyncTimingPointsToChart();
+
         LoadChart(new Chart());
     }
 
@@ -134,14 +137,14 @@ public class MainViewModel : INotifyPropertyChanged
 
     private void LoadChart(Chart chart)
     {
+        var notes = chart.Notes;
+        var timingPoints = chart.TimingPoints;
+
         Chart = chart;
         Notes.Clear();
-        foreach (var n in chart.Notes) Notes.Add(n);
+        foreach (var n in notes) Notes.Add(n);
         TimingPoints.Clear();
-        foreach (var tp in chart.TimingPoints) TimingPoints.Add(tp);
-
-        Notes.CollectionChanged += (_, _) => SyncNotesToChart();
-        TimingPoints.CollectionChanged += (_, _) => SyncTimingPointsToChart();
+        foreach (var tp in timingPoints) TimingPoints.Add(tp);
     }
 
     private void SyncNotesToChart() { _chart.Notes = [.. Notes]; }

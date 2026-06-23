@@ -1,3 +1,4 @@
+using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -11,11 +12,32 @@ public class NoteEditorControl : FrameworkElement
 
     public static readonly DependencyProperty NotesProperty =
         DependencyProperty.Register(nameof(Notes), typeof(IList<Note>), typeof(NoteEditorControl),
-            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnNotesChanged));
 
     public static readonly DependencyProperty TimingPointsProperty =
         DependencyProperty.Register(nameof(TimingPoints), typeof(IList<TimingPoint>), typeof(NoteEditorControl),
-            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnTimingPointsChanged));
+
+    private static void OnNotesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var control = (NoteEditorControl)d;
+        if (e.OldValue is INotifyCollectionChanged oldCollection)
+            oldCollection.CollectionChanged -= control.OnNotesCollectionChanged;
+        if (e.NewValue is INotifyCollectionChanged newCollection)
+            newCollection.CollectionChanged += control.OnNotesCollectionChanged;
+    }
+
+    private static void OnTimingPointsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var control = (NoteEditorControl)d;
+        if (e.OldValue is INotifyCollectionChanged oldCollection)
+            oldCollection.CollectionChanged -= control.OnTimingPointsCollectionChanged;
+        if (e.NewValue is INotifyCollectionChanged newCollection)
+            newCollection.CollectionChanged += control.OnTimingPointsCollectionChanged;
+    }
+
+    private void OnNotesCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => InvalidateVisual();
+    private void OnTimingPointsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => InvalidateVisual();
 
     public static readonly DependencyProperty CurrentTimeProperty =
         DependencyProperty.Register(nameof(CurrentTime), typeof(double), typeof(NoteEditorControl),
