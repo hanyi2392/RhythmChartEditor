@@ -2,9 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:RhythmChartEditor.Controls"
-        Title="리듬게임 채보 에디터" Width="1280" Height="800"
+        Title="전자드럼 채보 에디터" Width="1280" Height="800"
         Background="#161618" Foreground="White"
-        KeyDown="Window_KeyDown">
+        PreviewKeyDown="Window_KeyDown">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
