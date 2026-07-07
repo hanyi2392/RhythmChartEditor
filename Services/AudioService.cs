@@ -12,6 +12,13 @@ public class AudioService : IDisposable
     public double Duration => _audioFile?.TotalTime.TotalSeconds ?? 0;
     public bool IsLoaded => _audioFile != null;
     public bool IsPlaying => _waveOut?.PlaybackState == PlaybackState.Playing;
+
+    public float Volume
+    {
+        get => _audioFile?.Volume ?? 1f;
+        set { if (_audioFile != null) _audioFile.Volume = Math.Clamp(value, 0f, 1f); }
+    }
+
     //public float[] WaveformData { get; private set; } = [];
 
     public event EventHandler? PlaybackStopped;

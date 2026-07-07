@@ -1,6 +1,7 @@
 using Microsoft.Win32;
 using RhythmChartEditor.Models;
 using RhythmChartEditor.Services;
+using RhythmChartEditor.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -16,7 +17,7 @@ public class MainViewModel : INotifyPropertyChanged
     private readonly DispatcherTimer _timer;
     private string? _currentFilePath;
 
-    // 12 key bindings: keyboard key → NoteType
+    // 주 키 바인딩: keyboard key → NoteType
     public Dictionary<Key, NoteType> KeyBindings { get; } = new()
     {
         { Key.Q, NoteType.HiHat   }, { Key.W, NoteType.Crash1 },
@@ -27,6 +28,9 @@ public class MainViewModel : INotifyPropertyChanged
         { Key.V, NoteType.Floor  },
         { Key.Space, NoteType.Kick }, { Key.B, NoteType.Foot  },
     };
+
+    // 보조 키 바인딩: 초기값 없음, 설정창에서 지정
+    public Dictionary<Key, NoteType> SecondaryKeyBindings { get; } = new();
 
     #region Observable Properties
 
@@ -65,6 +69,13 @@ public class MainViewModel : INotifyPropertyChanged
     private bool _autoScroll = true;
     public bool AutoScroll { get => _autoScroll; set { _autoScroll = value; OnPropertyChanged(); } }
 
+    private float _volume = 1f;
+    public float Volume
+    {
+        get => _volume;
+        set { _volume = Math.Clamp(value, 0f, 1f); _audio.Volume = _volume; OnPropertyChanged(); }
+    }
+
     private string _statusMessage = "준비";
     public string StatusMessage { get => _statusMessage; set { _statusMessage = value; OnPropertyChanged(); } }
 
@@ -92,6 +103,7 @@ public class MainViewModel : INotifyPropertyChanged
     public ICommand SaveCommand { get; }
     public ICommand SaveAsCommand { get; }
     public ICommand LoadAudioCommand { get; }
+    public ICommand SettingCommand { get; }
     public ICommand PlayPauseCommand { get; }
     public ICommand StopCommand { get; }
     public ICommand ToggleRecordingCommand { get; }
@@ -105,6 +117,7 @@ public class MainViewModel : INotifyPropertyChanged
         SaveCommand = new RelayCommand(_ => SaveChart(), _ => _audio.IsLoaded);
         SaveAsCommand = new RelayCommand(_ => SaveChartAs(), _ => _audio.IsLoaded);
         LoadAudioCommand = new RelayCommand(_ => LoadAudio());
+        SettingCommand = new RelayCommand(_ => Setting());
         PlayPauseCommand = new RelayCommand(_ => TogglePlayPause(), _ => _audio.IsLoaded);
         StopCommand = new RelayCommand(_ => StopPlayback(), _ => _audio.IsLoaded);
         ToggleRecordingCommand = new RelayCommand(_ => ToggleRecording(), _ => _audio.IsLoaded);
@@ -221,6 +234,15 @@ public class MainViewModel : INotifyPropertyChanged
         await LoadAudioFileAsync(dlg.FileName);
     }
 
+    private void Setting()
+    {
+        var window = new SettingWindow(this)
+        {
+            Owner = System.Windows.Application.Current.MainWindow
+        };
+        window.ShowDialog();
+    }
+
     public async Task LoadAudioFileAsync(string path)
     {
         IsLoading = true;
@@ -293,7 +315,8 @@ public class MainViewModel : INotifyPropertyChanged
     public void HandleRecordingKey(Key key)
     {
         if (!IsRecording || !IsPlaying) return;
-        if (!KeyBindings.TryGetValue(key, out NoteType noteType)) return;
+        if (!KeyBindings.TryGetValue(key, out NoteType noteType) &&
+            !SecondaryKeyBindings.TryGetValue(key, out noteType)) return;
 
         var note = new Note { Time = CurrentTime, Type = noteType };
         Notes.Add(note);
