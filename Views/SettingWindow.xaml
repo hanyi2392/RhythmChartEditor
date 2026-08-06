@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="설정" Height="600" Width="520"
+        Title="설정" Height="720" Width="520"
         Background="#161618" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner">
 
@@ -109,10 +109,10 @@
                         <ColumnDefinition Width="90"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="언어" VerticalAlignment="Center"/>
+                    <TextBlock Text="테마" VerticalAlignment="Center"/>
                     <ComboBox x:Name="LanguageCombo" Grid.Column="1" Foreground="Black">
-                        <ComboBoxItem Content="한국어" IsSelected="True"/>
-                        <ComboBoxItem Content="English"/>
+                        <ComboBoxItem Content="Dark" IsSelected="True"/>
+                        <ComboBoxItem Content="Light"/>
                     </ComboBox>
                 </Grid>
 
@@ -137,7 +137,26 @@
                                Text="100%" Foreground="White"
                                VerticalAlignment="Center" HorizontalAlignment="Right"/>
                 </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="44"/>
+                    </Grid.ColumnDefinitions>
+                    <CheckBox x:Name="chkPlaySoundOnPriview" Grid.Column="0"/>
+                    <TextBlock Grid.Column="1" Text="미리보기 시 드럼 소리 재생" VerticalAlignment="Center"/>
+                </Grid>
 
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="44"/>
+                    </Grid.ColumnDefinitions>
+                    <CheckBox x:Name="chkPlaySoundOnRecord" Grid.Column="0"/>
+                    <TextBlock Grid.Column="1" Text="녹화 중 드럼 소리 재생" VerticalAlignment="Center"/>
+                </Grid>
+                
                 <Rectangle Fill="#333" Height="1" Margin="0,10,0,14"/>
 
                 <!-- ── 드럼 파트 설정 ── -->
@@ -147,14 +166,13 @@
                     <LineBreak/>
                     <Run Text="  Delete 또는 Backspace: 키 바인딩 제거"/>
                 </TextBlock>
-
                 <DataGrid x:Name="KeyBindingGrid"
                           AutoGenerateColumns="False"
                           CanUserAddRows="False"
                           CanUserDeleteRows="False"
                           SelectionMode="Single"
-                          Height="340"
-                          Margin="0,0,0,12">
+                          Height="284"
+                          >
                     <DataGrid.Columns>
 
                         <!-- 드럼 파트 (read-only) -->
@@ -166,9 +184,21 @@
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding PrimaryKeyDisplay}"
-                                               Padding="6,4" Foreground="White"
+                                               Padding="6,4"
                                                HorizontalAlignment="Center"
-                                               VerticalAlignment="Center"/>
+                                               VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsPrimaryKeyDuplicate}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FF5555"/>
+                                                        <Setter Property="FontWeight" Value="Bold"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                             <DataGridTemplateColumn.CellEditingTemplate>

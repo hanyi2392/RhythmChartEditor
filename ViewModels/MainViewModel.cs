@@ -14,8 +14,11 @@ public class MainViewModel : INotifyPropertyChanged
 {
     private readonly AudioService _audio = new();
     private readonly ChartService _chartService = new();
+    private readonly DrumSoundService _drumSounds = new();
+    private readonly SettingsService _settingsService = new();
     private readonly DispatcherTimer _timer;
     private string? _currentFilePath;
+    private double _lastScanTime;
 
     // 주 키 바인딩: keyboard key → NoteType
     public Dictionary<Key, NoteType> KeyBindings { get; } = new()
@@ -31,6 +34,9 @@ public class MainViewModel : INotifyPropertyChanged
 
     // 보조 키 바인딩: 초기값 없음, 설정창에서 지정
     public Dictionary<Key, NoteType> SecondaryKeyBindings { get; } = new();
+
+    // 드럼 파트별 음원 파일: 초기값 없음, 설정창에서 지정
+    public Dictionary<NoteType, string?> SoundFilePaths { get; } = new();
 
     #region Observable Properties
 
@@ -73,8 +79,14 @@ public class MainViewModel : INotifyPropertyChanged
     public float Volume
     {
         get => _volume;
-        set { _volume = Math.Clamp(value, 0f, 1f); _audio.Volume = _volume; OnPropertyChanged(); }
+        set { _volume = Math.Clamp(value, 0f, 1f); _audio.Volume = _volume; _drumSounds.Volume = _volume; OnPropertyChanged(); }
     }
+
+    private bool _playSoundOnPreview;
+    public bool PlaySoundOnPreview { get => _playSoundOnPreview; set { _playSoundOnPreview = value; OnPropertyChanged(); } }
+
+    private bool _playSoundOnRecord;
+    public bool PlaySoundOnRecord { get => _playSoundOnRecord; set { _playSoundOnRecord = value; OnPropertyChanged(); } }
 
     private string _statusMessage = "준비";
     public string StatusMessage { get => _statusMessage; set { _statusMessage = value; OnPropertyChanged(); } }
@@ -138,14 +150,61 @@ public class MainViewModel : INotifyPropertyChanged
         Notes.CollectionChanged += (_, _) => SyncNotesToChart();
         TimingPoints.CollectionChanged += (_, _) => SyncTimingPointsToChart();
 
+        LoadSettings();
         LoadChart(new Chart());
+    }
+
+    private void LoadSettings()
+    {
+        var settings = _settingsService.Load();
+
+        if (settings.KeyBindings.Count > 0)
+        {
+            KeyBindings.Clear();
+            foreach (var kv in settings.KeyBindings) KeyBindings[kv.Key] = kv.Value;
+        }
+        foreach (var kv in settings.SecondaryKeyBindings) SecondaryKeyBindings[kv.Key] = kv.Value;
+        foreach (var kv in settings.SoundFilePaths) SoundFilePaths[kv.Key] = kv.Value;
+
+        Volume = settings.Volume;
+        _playSoundOnPreview = settings.PlaySoundOnPreview;
+        _playSoundOnRecord = settings.PlaySoundOnRecord;
+    }
+
+    public void SaveSettings()
+    {
+        _settingsService.Save(new AppSettings
+        {
+            Volume = Volume,
+            PlaySoundOnPreview = PlaySoundOnPreview,
+            PlaySoundOnRecord = PlaySoundOnRecord,
+            KeyBindings = new Dictionary<Key, NoteType>(KeyBindings),
+            SecondaryKeyBindings = new Dictionary<Key, NoteType>(SecondaryKeyBindings),
+            SoundFilePaths = new Dictionary<NoteType, string?>(SoundFilePaths),
+        });
     }
 
     private void OnTimerTick(object? sender, EventArgs e)
     {
+        double previous = _lastScanTime;
         CurrentTime = _audio.CurrentTime;
+        _lastScanTime = CurrentTime;
+
         if (CurrentTime >= Duration)
+        {
             StopPlayback();
+            return;
+        }
+
+        bool shouldPlay = IsRecording ? PlaySoundOnRecord : PlaySoundOnPreview;
+        if (shouldPlay && CurrentTime > previous)
+        {
+            foreach (var note in Notes)
+            {
+                if (note.Time > previous && note.Time <= CurrentTime)
+                    PlayDrumSound(note.Type);
+            }
+        }
     }
 
     private void LoadChart(Chart chart)
@@ -290,6 +349,7 @@ public class MainViewModel : INotifyPropertyChanged
         {
             _audio.Play();
             IsPlaying = true;
+            _lastScanTime = CurrentTime;
             _timer.Start();
         }
     }
@@ -299,6 +359,7 @@ public class MainViewModel : INotifyPropertyChanged
         _audio.Stop();
         _audio.Seek(0);
         CurrentTime = 0;
+        _lastScanTime = 0;
         IsPlaying = false;
         IsRecording = false;
         _timer.Stop();
@@ -321,7 +382,15 @@ public class MainViewModel : INotifyPropertyChanged
         var note = new Note { Time = CurrentTime, Type = noteType };
         Notes.Add(note);
         SyncNotesToChart();
+        if (PlaySoundOnRecord)
+            PlayDrumSound(noteType);
         StatusMessage = $"노트 추가: {noteType} @ {TimeDisplay}";
+    }
+
+    private void PlayDrumSound(NoteType noteType)
+    {
+        if (SoundFilePaths.TryGetValue(noteType, out var path))
+            _drumSounds.Play(path);
     }
 
     public void AddNote(Note note)
@@ -341,6 +410,7 @@ public class MainViewModel : INotifyPropertyChanged
     {
         _audio.Seek(time);
         CurrentTime = time;
+        _lastScanTime = time;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;

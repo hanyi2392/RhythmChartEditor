@@ -4,6 +4,7 @@ using RhythmChartEditor.ViewModels;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,6 +24,8 @@ namespace RhythmChartEditor.Views
 
             VolumeSlider.Value = vm.Volume;
             VolumeLabel.Text = $"{(int)(vm.Volume * 100)}%";
+            chkPlaySoundOnPriview.IsChecked = vm.PlaySoundOnPreview;
+            chkPlaySoundOnRecord.IsChecked = vm.PlaySoundOnRecord;
 
             // NoteType → Key 역방향 조회
             var primaryLookup = new Dictionary<NoteType, Key>();
@@ -40,10 +43,37 @@ namespace RhythmChartEditor.Views
                     NoteType = noteType,
                     PrimaryKey   = primaryLookup.TryGetValue(noteType, out var pk)   ? pk : (Key?)null,
                     SecondaryKey = secondaryLookup.TryGetValue(noteType, out var sk) ? sk : (Key?)null,
+                    SoundFilePath = vm.SoundFilePaths.TryGetValue(noteType, out var sound) ? sound : null,
                 });
             }
 
+            foreach (var row in _rows)
+                row.PropertyChanged += Row_PropertyChanged;
+            UpdateDuplicatePrimaryKeys();
+
             KeyBindingGrid.ItemsSource = _rows;
+            KeyBindingGrid.Height = 375;
+            KeyBindingGrid.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+        }
+
+        private void Row_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(KeyBindingRow.PrimaryKey))
+                UpdateDuplicatePrimaryKeys();
+        }
+
+        // 다른 드럼 파트와 겹치는 주 키를 찾아 각 행의 IsPrimaryKeyDuplicate를 갱신
+        private void UpdateDuplicatePrimaryKeys()
+        {
+            var duplicateKeys = _rows
+                .Where(r => r.PrimaryKey.HasValue)
+                .GroupBy(r => r.PrimaryKey!.Value)
+                .Where(g => g.Count() > 1)
+                .Select(g => g.Key)
+                .ToHashSet();
+
+            foreach (var row in _rows)
+                row.IsPrimaryKeyDuplicate = row.PrimaryKey.HasValue && duplicateKeys.Contains(row.PrimaryKey.Value);
         }
 
         private void VolumeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -106,19 +136,35 @@ namespace RhythmChartEditor.Views
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
+            if (!doublecheck())
+            {
+                MessageBox.Show("주 키에 중복된 키가 들어갔습니다. 설정값을 다시 확인하여 주십시오.");
+                return;
+            }
             _vm.Volume = (float)VolumeSlider.Value;
+            _vm.PlaySoundOnPreview = chkPlaySoundOnPriview.IsChecked == true;
+            _vm.PlaySoundOnRecord = chkPlaySoundOnRecord.IsChecked == true;
 
             _vm.KeyBindings.Clear();
             _vm.SecondaryKeyBindings.Clear();
+            _vm.SoundFilePaths.Clear();
             foreach (var row in _rows)
             {
                 if (row.PrimaryKey.HasValue)
                     _vm.KeyBindings[row.PrimaryKey.Value] = row.NoteType;
                 if (row.SecondaryKey.HasValue)
                     _vm.SecondaryKeyBindings[row.SecondaryKey.Value] = row.NoteType;
+                if (!string.IsNullOrEmpty(row.SoundFilePath))
+                    _vm.SoundFilePaths[row.NoteType] = row.SoundFilePath;
             }
 
+            _vm.SaveSettings();
             DialogResult = true;
+        }
+
+        private bool doublecheck()
+        {
+            return !_rows.Any(r => r.IsPrimaryKeyDuplicate);
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)
@@ -132,6 +178,7 @@ namespace RhythmChartEditor.Views
         private Key? _primaryKey;
         private Key? _secondaryKey;
         private string? _soundFilePath;
+        private bool _isPrimaryKeyDuplicate;
 
         public NoteType NoteType { get; init; }
 
@@ -168,6 +215,12 @@ namespace RhythmChartEditor.Views
         {
             get => _soundFilePath;
             set { _soundFilePath = value; OnPropertyChanged(); OnPropertyChanged(nameof(SoundFileDisplay)); }
+        }
+
+        public bool IsPrimaryKeyDuplicate
+        {
+            get => _isPrimaryKeyDuplicate;
+            set { _isPrimaryKeyDuplicate = value; OnPropertyChanged(); }
         }
 
         public string PrimaryKeyDisplay   => _primaryKey?.ToString()   ?? "—";
