@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using RhythmChartEditor.Models;
+using RhythmChartEditor.Utilities;
 
 namespace RhythmChartEditor.Services;
 
@@ -24,8 +25,9 @@ public class SettingsService
             var json = File.ReadAllText(path);
             return JsonSerializer.Deserialize<AppSettings>(json, Options) ?? new AppSettings();
         }
-        catch
+        catch (Exception ex)
         {
+            GlobalLogger.LogException(ex, System.Reflection.MethodBase.GetCurrentMethod().Name);
             return new AppSettings();
         }
     }

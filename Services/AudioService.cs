@@ -1,4 +1,5 @@
 using NAudio.Wave;
+using RhythmChartEditor.Utilities;
 using System.Diagnostics;
 
 namespace RhythmChartEditor.Services;
@@ -45,8 +46,9 @@ public class AudioService : IDisposable
             //});
             return true;
         }
-        catch
+        catch (Exception ex)
         {
+            GlobalLogger.LogException(ex, System.Reflection.MethodBase.GetCurrentMethod().Name);
             return false;
         }
     }

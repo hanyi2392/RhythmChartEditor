@@ -1,6 +1,7 @@
 ﻿using System.Configuration;
 using System.Data;
 using System.Windows;
+using RhythmChartEditor.Utilities;
 
 namespace RhythmChartEditor;
 
@@ -14,6 +15,11 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        GlobalLogger.Initialize();
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException += OnUnhandledException;
+        TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+
         // mutexCreated가 true이면 처음 실행된 것, false이면 이미 실행 중인 것
         _mutex = new Mutex(true, MutexName, out bool mutexCreated);
 
@@ -28,6 +34,25 @@ public partial class App : Application
         }
 
         base.OnStartup(e);
+    }
+
+    private static void OnDispatcherUnhandledException(object sender, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
+    {
+        GlobalLogger.LogException(e.Exception, "Unhandled WPF dispatcher exception");
+    }
+
+    private static void OnUnhandledException(object? sender, UnhandledExceptionEventArgs e)
+    {
+        if (e.ExceptionObject is Exception exception)
+            GlobalLogger.LogException(exception, "Unhandled AppDomain exception");
+        else
+            GlobalLogger.LogException(new Exception(e.ExceptionObject?.ToString()), "Unhandled AppDomain exception");
+    }
+
+    private static void OnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
+    {
+        GlobalLogger.LogException(e.Exception, "Unobserved task exception");
+        e.SetObserved();
     }
 
     protected override void OnExit(ExitEventArgs e)

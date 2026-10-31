@@ -1,4 +1,5 @@
 using NAudio.Wave;
+using RhythmChartEditor.Utilities;
 using System.IO;
 
 namespace RhythmChartEditor.Services;
@@ -23,6 +24,9 @@ public class DrumSoundService
             };
             output.Play();
         }
-        catch { }
+        catch (Exception ex)
+        {
+            GlobalLogger.LogException(ex, $"Failed to play drum sound: {path}");
+        }
     }
 }

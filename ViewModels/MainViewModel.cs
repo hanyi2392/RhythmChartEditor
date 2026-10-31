@@ -1,6 +1,7 @@
 using Microsoft.Win32;
 using RhythmChartEditor.Models;
 using RhythmChartEditor.Services;
+using RhythmChartEditor.Utilities;
 using RhythmChartEditor.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -91,6 +92,9 @@ public class MainViewModel : INotifyPropertyChanged
     private string _statusMessage = "준비";
     public string StatusMessage { get => _statusMessage; set { _statusMessage = value; OnPropertyChanged(); } }
 
+    private string _statusError = "";
+    public string StatusError { get => _statusError; set { _statusError = value; OnPropertyChanged(); } }
+
     public string PlayPauseLabel => IsPlaying ? "⏸ 일시정지" : "▶ 재생";
     public string RecordingBackground => IsRecording ? "#CC3333" : "#555555";
     public string TimeDisplay
@@ -136,6 +140,10 @@ public class MainViewModel : INotifyPropertyChanged
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
         _timer.Tick += OnTimerTick;
+        GlobalLogger.ErrorCountChanged += OnErrorCountChanged;
+
+        if (GlobalLogger.ErrorCount > 0)
+            StatusError = $"AppError: {GlobalLogger.ErrorCount}";
 
         _audio.PlaybackStopped += (_, _) =>
         {
@@ -152,6 +160,17 @@ public class MainViewModel : INotifyPropertyChanged
 
         LoadSettings();
         LoadChart(new Chart());
+    }
+
+    private void OnErrorCountChanged(int errorCount)
+    {
+        void UpdateStatusError() => StatusError = errorCount > 0 ? $"AppError: {errorCount}" : string.Empty;
+
+        var dispatcher = App.Current?.Dispatcher;
+        if (dispatcher == null || dispatcher.CheckAccess())
+            UpdateStatusError();
+        else
+            dispatcher.BeginInvoke(UpdateStatusError);
     }
 
     private void LoadSettings()
@@ -251,7 +270,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"오류: {ex.Message}";
+            GlobalLogger.LogException(ex, System.Reflection.MethodBase.GetCurrentMethod().Name);
         }
     }
 
@@ -328,7 +347,10 @@ public class MainViewModel : INotifyPropertyChanged
             if (!string.IsNullOrWhiteSpace(artist))
                 _chart.Artist = artist;
         }
-        catch { }
+        catch (Exception ex)
+        {
+            GlobalLogger.LogException(ex, System.Reflection.MethodBase.GetCurrentMethod().Name);
+        }
 
         OnPropertyChanged(nameof(Chart));
         OnPropertyChanged(nameof(IsAudioLoaded));
