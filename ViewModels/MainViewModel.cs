@@ -203,6 +203,12 @@ public class MainViewModel : INotifyPropertyChanged
         });
     }
 
+    public void OnKeyBindingsChanged()
+    {
+        OnPropertyChanged(nameof(KeyBindings));
+        OnPropertyChanged(nameof(SecondaryKeyBindings));
+    }
+
     private void OnTimerTick(object? sender, EventArgs e)
     {
         double previous = _lastScanTime;

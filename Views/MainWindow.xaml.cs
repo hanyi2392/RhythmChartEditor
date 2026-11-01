@@ -18,33 +18,52 @@ public partial class MainWindow : Window
         _vm = new MainViewModel();
         DataContext = _vm;
 
-        // Populate key binding list in left panel
-        KeyBindingList.ItemsSource = new[]
-        {
-            new { Key = "Q",   Color = "#FFE632", Label = "HiHat"  },
-            new { Key = "W",   Color = "#FF8C32", Label = "Crash1" },
-            new { Key = "E",   Color = "#FF5032", Label = "Crash2" },
-            new { Key = "R",   Color = "#C8C832", Label = "Ride"   },
-            new { Key = "T",   Color = "#FFFF96", Label = "Bell"   },
-            new { Key = "Y",   Color = "#50A0FF", Label = "HiTom"  },
-            new { Key = "U",   Color = "#3278DC", Label = "LowTom" },
-            new { Key = "F",   Color = "#FF6464", Label = "Snare"  },
-            new { Key = "G",   Color = "#DC3C3C", Label = "Rim"    },
-            new { Key = "V",   Color = "#3CD278", Label = "Floor"  },
-            new { Key = "Spc", Color = "#B45AFF", Label = "Kick"   },
-            new { Key = "B",   Color = "#823CC8", Label = "Foot"   },
-        };
+        RefreshKeyBindingList();
 
         // Sync seek slider from ViewModel
         _vm.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(_vm.CurrentTime) && !_seekerDragging)
+            if (e.PropertyName is nameof(_vm.KeyBindings) or nameof(_vm.SecondaryKeyBindings))
+                RefreshKeyBindingList();
+            else if (e.PropertyName == nameof(_vm.CurrentTime) && !_seekerDragging)
             {
                 SeekSlider.Value = _vm.CurrentTime;
                 AutoScrollToPlayhead();
             }
         };
     }
+
+    private void RefreshKeyBindingList()
+    {
+        KeyBindingList.ItemsSource = _vm.KeyBindings
+            .OrderBy(binding => binding.Value)
+            .Select(binding => new
+            {
+                Key = FormatKey(binding.Key),
+                Color = GetNoteColor(binding.Value),
+                Label = binding.Value.ToString(),
+            })
+            .ToArray();
+    }
+
+    private static string FormatKey(Key key) => key == Key.Space ? "Spc" : key.ToString();
+
+    private static string GetNoteColor(NoteType noteType) => noteType switch
+    {
+        NoteType.HiHat  => "#FFE632",
+        NoteType.Crash1 => "#FF8C32",
+        NoteType.Crash2 => "#FF5032",
+        NoteType.Ride   => "#C8C832",
+        NoteType.Bell   => "#FFFF96",
+        NoteType.HiTom  => "#50A0FF",
+        NoteType.LowTom => "#3278DC",
+        NoteType.Snare  => "#FF6464",
+        NoteType.Rim    => "#DC3C3C",
+        NoteType.Floor  => "#3CD278",
+        NoteType.Kick   => "#B45AFF",
+        NoteType.Foot   => "#823CC8",
+        _               => "#999999",
+    };
 
     private void AutoScrollToPlayhead()
     {

@@ -159,6 +159,7 @@ namespace RhythmChartEditor.Views
             }
 
             _vm.SaveSettings();
+            _vm.OnKeyBindingsChanged();
             DialogResult = true;
         }
 
