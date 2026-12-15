@@ -150,6 +150,11 @@ public partial class MainWindow : Window
             _vm.SeekTo(e.NewValue);
     }
 
+    private void EditorScroll_MouseMove(object sender, MouseEventArgs e)
+    {
+        NoteEditor.UpdateHoveredNote(e.GetPosition(NoteEditor));
+    }
+
     private void EditorScroll_ScrollChanged(object sender, System.Windows.Controls.ScrollChangedEventArgs e)
     {
         if (_isAutoScrolling)

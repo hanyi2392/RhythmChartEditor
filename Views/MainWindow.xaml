@@ -309,7 +309,8 @@
                               VerticalScrollBarVisibility="Disabled"
                               HorizontalScrollBarVisibility="Auto"
                               Background="#161618"
-                              ScrollChanged="EditorScroll_ScrollChanged">
+                              ScrollChanged="EditorScroll_ScrollChanged"
+                              MouseMove="EditorScroll_MouseMove">
                     <controls:NoteEditorControl x:Name="NoteEditor"
                         Notes="{Binding Notes}"
                         TimingPoints="{Binding TimingPoints}"

@@ -36,7 +36,16 @@ public class NoteEditorControl : FrameworkElement
             newCollection.CollectionChanged += control.OnTimingPointsCollectionChanged;
     }
 
-    private void OnNotesCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => InvalidateVisual();
+    private void OnNotesCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (Notes is not null)
+        {
+            foreach (var note in Notes)
+                note.IsHovered = false;
+        }
+        InvalidateVisual();
+    }
+
     private void OnTimingPointsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => InvalidateVisual();
 
     public static readonly DependencyProperty CurrentTimeProperty =
@@ -291,28 +300,67 @@ public class NoteEditorControl : FrameworkElement
 
             Color c = NoteColors.TryGetValue(note.Type, out var col) ? col : Colors.White;
             var brush = new SolidColorBrush(c);
-            double x = TimeToX(note.Time) - NoteW / 2;
-            double y = lane * LaneH + NotePad;
-            double nh = LaneH - NotePad * 2;
+            Rect bounds = GetNoteBounds(note);
+            note.Bounds = bounds;
 
-            dc.DrawRoundedRectangle(brush, null, new Rect(x, y, NoteW, nh), 3, 3);
+            dc.DrawRoundedRectangle(brush, note.IsHovered ? new Pen(Brushes.White, 1) : null, bounds, 3, 3);
+            if (note.IsHovered)
+            {
+                dc.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(70, 255, 255, 255)), null, bounds, 3, 3);
+            }
+
             // 상단 하이라이트 (세로 노트이므로 좌측)
             dc.DrawRectangle(new SolidColorBrush(Color.FromArgb(140, 255, 255, 255)),
-                null, new Rect(x + 1, y + 2, 2, nh - 4));
+                null, new Rect(bounds.X + 1, bounds.Y + 2, 2, bounds.Height - 4));
 
             var ft = MakeText(note.Type.GetShortName(), 7, Brushes.Black, dpi);
             if (ft.Width <= NoteW - 2)
-                dc.DrawText(ft, new Point(x + (NoteW - ft.Width) / 2, y + (nh - ft.Height) / 2));
+                dc.DrawText(ft, new Point(bounds.X + (NoteW - ft.Width) / 2, bounds.Y + (bounds.Height - ft.Height) / 2));
         }
     }
+
+    private Rect GetNoteBounds(Note note) => new(
+        TimeToX(note.Time) - NoteW / 2,
+        note.Lane * LaneH + NotePad,
+        NoteW,
+        LaneH - NotePad * 2);
 
     private static FormattedText MakeText(string text, double size, Brush brush, double dpi) =>
         new(text, System.Globalization.CultureInfo.CurrentCulture,
             FlowDirection.LeftToRight, new Typeface("Segoe UI"), size, brush, dpi);
 
+    public void UpdateHoveredNote(Point position)
+    {
+        if (Notes is null) return;
+
+        bool changed = false;
+        foreach (var note in Notes)
+        {
+            Rect bounds = GetNoteBounds(note);
+            note.Bounds = bounds;
+            bool isHovered = bounds.Contains(position);
+            if (note.IsHovered != isHovered)
+            {
+                note.IsHovered = isHovered;
+                changed = true;
+            }
+        }
+
+        if (changed)
+            InvalidateVisual();
+    }
+
+    private void ClearHoveredNotes()
+    {
+        if (Notes is null) return;
+        foreach (var note in Notes)
+            note.IsHovered = false;
+    }
+
     protected override void OnMouseMove(MouseEventArgs e)
     {
         var pos = e.GetPosition(this);
+        UpdateHoveredNote(pos);
         double t = XToTime(pos.X);
         _hoverX = (IsAudioLoaded && t > 0) ? TimeToX(QuantizeTime(t)) : -1;
         _hoverLane = (IsAudioLoaded && t > 0) ? YToLane(pos.Y) : -1;
@@ -322,6 +370,7 @@ public class NoteEditorControl : FrameworkElement
     protected override void OnMouseLeave(MouseEventArgs e)
     {
         _hoverX = -1; _hoverLane = -1;
+        ClearHoveredNotes();
         InvalidateVisual();
     }
 

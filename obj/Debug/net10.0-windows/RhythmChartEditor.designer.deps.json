@@ -10,15 +10,17 @@
         "runtime": {
           "lib/net8.0/CommunityToolkit.Mvvm.dll": {
             "assemblyVersion": "8.3.0.0",
-            "fileVersion": "8.3.2.1"
+            "fileVersion": "8.3.2.1",
+            "localPath": "CommunityToolkit.Mvvm.dll"
           }
         }
       },
-      "log4net/3.2.0": {
+      "log4net/3.6.0": {
         "runtime": {
           "lib/netstandard2.0/log4net.dll": {
-            "assemblyVersion": "3.2.0.0",
-            "fileVersion": "3.2.0.0"
+            "assemblyVersion": "3.6.0.0",
+            "fileVersion": "3.6.0.0",
+            "localPath": "log4net.dll"
           }
         }
       },
@@ -34,7 +36,8 @@
         "runtime": {
           "lib/net6.0-windows7.0/NAudio.dll": {
             "assemblyVersion": "2.2.1.0",
-            "fileVersion": "2.2.1.0"
+            "fileVersion": "2.2.1.0",
+            "localPath": "NAudio.dll"
           }
         }
       },
@@ -45,7 +48,8 @@
         "runtime": {
           "lib/netstandard2.0/NAudio.Asio.dll": {
             "assemblyVersion": "2.2.1.0",
-            "fileVersion": "2.2.1.0"
+            "fileVersion": "2.2.1.0",
+            "localPath": "NAudio.Asio.dll"
           }
         }
       },
@@ -53,7 +57,8 @@
         "runtime": {
           "lib/netstandard2.0/NAudio.Core.dll": {
             "assemblyVersion": "2.2.1.0",
-            "fileVersion": "2.2.1.0"
+            "fileVersion": "2.2.1.0",
+            "localPath": "NAudio.Core.dll"
           }
         }
       },
@@ -64,7 +69,8 @@
         "runtime": {
           "lib/netstandard2.0/NAudio.Midi.dll": {
             "assemblyVersion": "2.2.1.0",
-            "fileVersion": "2.2.1.0"
+            "fileVersion": "2.2.1.0",
+            "localPath": "NAudio.Midi.dll"
           }
         }
       },
@@ -75,7 +81,8 @@
         "runtime": {
           "lib/netstandard2.0/NAudio.Wasapi.dll": {
             "assemblyVersion": "2.2.1.0",
-            "fileVersion": "2.2.1.0"
+            "fileVersion": "2.2.1.0",
+            "localPath": "NAudio.Wasapi.dll"
           }
         }
       },
@@ -86,7 +93,8 @@
         "runtime": {
           "lib/netcoreapp3.1/NAudio.WinForms.dll": {
             "assemblyVersion": "2.2.1.0",
-            "fileVersion": "2.2.1.0"
+            "fileVersion": "2.2.1.0",
+            "localPath": "NAudio.WinForms.dll"
           }
         }
       },
@@ -97,7 +105,8 @@
         "runtime": {
           "lib/netstandard2.0/NAudio.WinMM.dll": {
             "assemblyVersion": "2.2.1.0",
-            "fileVersion": "2.2.1.0"
+            "fileVersion": "2.2.1.0",
+            "localPath": "NAudio.WinMM.dll"
           }
         }
       },
@@ -105,7 +114,8 @@
         "runtime": {
           "lib/netstandard2.0/TagLibSharp.dll": {
             "assemblyVersion": "2.3.0.0",
-            "fileVersion": "2.3.0.0"
+            "fileVersion": "2.3.0.0",
+            "localPath": "TagLibSharp.dll"
           }
         }
       }
@@ -119,12 +129,12 @@
       "path": "communitytoolkit.mvvm/8.3.2",
       "hashPath": "communitytoolkit.mvvm.8.3.2.nupkg.sha512"
     },
-    "log4net/3.2.0": {
+    "log4net/3.6.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-f/iwZ8ToR8FFK0xE0ym4IUSPakuvF/PnXomgMXJs7jxqOGqFn984xtA5IQXBhWXBu61a3yU0XiJCZ3ltENtPRg==",
-      "path": "log4net/3.2.0",
-      "hashPath": "log4net.3.2.0.nupkg.sha512"
+      "sha512": "sha512-LKkom1WX2wJWe7COrfGvQwaobvLrzxI2ky/IrEFyQlsmj/HGTy284fKiTqb1IusL7zozOgKlzAp56twVMyujBw==",
+      "path": "log4net/3.6.0",
+      "hashPath": "log4net.3.6.0.nupkg.sha512"
     },
     "NAudio/2.2.1": {
       "type": "package",

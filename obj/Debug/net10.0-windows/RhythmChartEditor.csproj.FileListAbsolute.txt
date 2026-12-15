@@ -35,3 +35,4 @@ D:\StudioProjects\2026\RhythmChartEditor\obj\Debug\net10.0-windows\Views\MainWin
 D:\StudioProjects\2026\RhythmChartEditor\obj\Debug\net10.0-windows\Views\SettingWindow.baml
 D:\StudioProjects\2026\RhythmChartEditor\bin\Debug\net10.0-windows\log4net.config
 D:\StudioProjects\2026\RhythmChartEditor\bin\Debug\net10.0-windows\log4net.dll
+D:\StudioProjects\2026\RhythmChartEditor\bin\Debug\net10.0-windows\RhythmChartEditor.runtimeconfig.dev.json

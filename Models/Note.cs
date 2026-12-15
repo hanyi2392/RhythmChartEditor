@@ -1,3 +1,6 @@
+using System.Text.Json.Serialization;
+using System.Windows;
+
 namespace RhythmChartEditor.Models;
 
 public enum NoteType
@@ -45,4 +48,12 @@ public class Note
     public NoteType Type { get; set; }
 
     public int Lane => Type.GetLaneIndex();
+
+    // 2026.12.16 추가
+    [JsonIgnore]
+    public Rect Bounds { get; set; }      // 화면상 노트 영역
+    [JsonIgnore]
+    public bool IsHovered { get; set; }
+    [JsonIgnore]
+    public bool IsSelected { get; set; }
 }

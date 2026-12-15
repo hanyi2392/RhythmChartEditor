@@ -3,56 +3,76 @@
   "WorkspaceRootPath": "D:\\StudioProjects\\2026\\RhythmChartEditor\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\views\\settingwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:views\\settingwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\views\\settingwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:views\\settingwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\models\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:models\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\rhythmcharteditor.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:rhythmcharteditor.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\todo.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:todo.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\models\\note.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:models\\note.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\controls\\noteeditorcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:controls\\noteeditorcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\models\\chart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:models\\chart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\utilities\\globallogger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:utilities\\globallogger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\services\\settingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:services\\settingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\services\\drumsoundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:services\\drumsoundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\models\\timingpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:models\\timingpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\models\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:models\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\services\\audioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:services\\audioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\log4net.config||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:log4net.config||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\services\\settingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:services\\settingsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\log4net.config||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:log4net.config||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\views\\settingwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:views\\settingwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\rhythmcharteditor.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:rhythmcharteditor.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\views\\settingwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:views\\settingwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|d:\\studioprojects\\2026\\rhythmcharteditor\\services\\drumsoundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{369C2A8F-783D-D665-9DE1-6E665015D2D9}|RhythmChartEditor.csproj|solutionrelative:services\\drumsoundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -62,37 +82,69 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 6,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "NoteEditorControl.cs",
+              "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Controls\\NoteEditorControl.cs",
+              "RelativeDocumentMoniker": "Controls\\NoteEditorControl.cs",
+              "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Controls\\NoteEditorControl.cs",
+              "RelativeToolTip": "Controls\\NoteEditorControl.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAArwE8AAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T11:12:30.856Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Chart.cs",
+              "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Models\\Chart.cs",
+              "RelativeDocumentMoniker": "Models\\Chart.cs",
+              "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Models\\Chart.cs",
+              "RelativeToolTip": "Models\\Chart.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-05T16:11:41.706Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Note.cs",
+              "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Models\\Note.cs",
+              "RelativeDocumentMoniker": "Models\\Note.cs",
+              "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Models\\Note.cs",
+              "RelativeToolTip": "Models\\Note.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-02T17:36:02.276Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "AppSettings.cs",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Models\\AppSettings.cs",
               "RelativeDocumentMoniker": "Models\\AppSettings.cs",
               "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Models\\AppSettings.cs",
               "RelativeToolTip": "Models\\AppSettings.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAkAAAAlAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-01T03:38:20.973Z",
-              "EditorCaption": ""
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Views\\MainWindow.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\MainWindow.xaml.cs",
-              "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Views\\MainWindow.xaml.cs",
-              "RelativeToolTip": "Views\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-01T03:24:10.132Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 0,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Views\\MainWindow.xaml",
               "RelativeDocumentMoniker": "Views\\MainWindow.xaml",
@@ -100,7 +152,35 @@
               "RelativeToolTip": "Views\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-10-31T18:26:35.094Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "TimingPoint.cs",
+              "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Models\\TimingPoint.cs",
+              "RelativeDocumentMoniker": "Models\\TimingPoint.cs",
+              "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Models\\TimingPoint.cs",
+              "RelativeToolTip": "Models\\TimingPoint.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-05T16:11:36.448Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Views\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\MainWindow.xaml.cs",
+              "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Views\\MainWindow.xaml.cs",
+              "RelativeToolTip": "Views\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAJsAAAAAAAAAAABQwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-01T03:24:10.132Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -112,11 +192,12 @@
               "RelativeToolTip": "Services\\AudioService.cs",
               "ViewState": "AgIAABMAAAAAAAAAAAAIwDAAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T17:44:25.59Z"
+              "WhenOpened": "2026-10-31T17:44:25.59Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 11,
               "Title": "SettingsService.cs",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Services\\SettingsService.cs",
               "RelativeDocumentMoniker": "Services\\SettingsService.cs",
@@ -124,7 +205,8 @@
               "RelativeToolTip": "Services\\SettingsService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T17:44:25.537Z"
+              "WhenOpened": "2026-10-31T17:44:25.537Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -134,13 +216,14 @@
               "RelativeDocumentMoniker": "App.xaml.cs",
               "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\App.xaml.cs",
               "RelativeToolTip": "App.xaml.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T17:44:15.807Z"
+              "WhenOpened": "2026-10-31T17:44:15.807Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "log4net.config",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\log4net.config",
               "RelativeDocumentMoniker": "log4net.config",
@@ -148,24 +231,25 @@
               "RelativeToolTip": "log4net.config",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2026-10-31T17:44:00.534Z"
+              "WhenOpened": "2026-10-31T17:44:00.534Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 5,
               "Title": "GlobalLogger.cs",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Utilities\\GlobalLogger.cs",
               "RelativeDocumentMoniker": "Utilities\\GlobalLogger.cs",
               "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Utilities\\GlobalLogger.cs",
               "RelativeToolTip": "Utilities\\GlobalLogger.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-31T18:40:27.83Z",
-              "EditorCaption": ""
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 15,
               "Title": "RhythmChartEditor.csproj",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\RhythmChartEditor.csproj",
               "RelativeDocumentMoniker": "RhythmChartEditor.csproj",
@@ -174,11 +258,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-10-31T17:43:59.431Z",
-              "EditorCaption": ""
+              "OwnerCaption": "RhythmChartEditor.csproj"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 14,
               "Title": "SettingWindow.xaml",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Views\\SettingWindow.xaml",
               "RelativeDocumentMoniker": "Views\\SettingWindow.xaml",
@@ -186,24 +270,24 @@
               "RelativeToolTip": "Views\\SettingWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-08-06T06:04:25.373Z",
-              "EditorCaption": ""
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 6,
               "Title": "MainViewModel.cs",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\ViewModels\\MainViewModel.cs",
               "RelativeDocumentMoniker": "ViewModels\\MainViewModel.cs",
               "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\ViewModels\\MainViewModel.cs",
               "RelativeToolTip": "ViewModels\\MainViewModel.cs",
-              "ViewState": "AgIAAKABAAAAAAAAAAASwLsBAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAIYBAAAAAAAAAAArwJABAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-31T17:44:25.693Z",
-              "EditorCaption": ""
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 16,
               "Title": "SettingWindow.xaml.cs",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Views\\SettingWindow.xaml.cs",
               "RelativeDocumentMoniker": "Views\\SettingWindow.xaml.cs",
@@ -212,11 +296,11 @@
               "ViewState": "AgIAAIMAAAAAAAAAAAAwwKEAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-28T06:13:37.033Z",
-              "EditorCaption": ""
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 17,
               "Title": "DrumSoundService.cs",
               "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\Services\\DrumSoundService.cs",
               "RelativeDocumentMoniker": "Services\\DrumSoundService.cs",
@@ -224,7 +308,43 @@
               "RelativeToolTip": "Services\\DrumSoundService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T17:44:25.641Z"
+              "WhenOpened": "2026-10-31T17:44:25.641Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "FloatingWindowState": {
+        "Id": "0836f2ce-b299-4a6f-a467-5acdc647c51a",
+        "Display": 0,
+        "X": 479,
+        "Y": 132,
+        "Width": 2218,
+        "Height": 1138,
+        "WindowState": 0
+      },
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "todo.txt",
+              "DocumentMoniker": "D:\\StudioProjects\\2026\\RhythmChartEditor\\todo.txt",
+              "RelativeDocumentMoniker": "todo.txt",
+              "ToolTip": "D:\\StudioProjects\\2026\\RhythmChartEditor\\todo.txt",
+              "RelativeToolTip": "todo.txt",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAAAAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-12-15T15:24:48.583Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

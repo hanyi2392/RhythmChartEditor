@@ -18,7 +18,7 @@
           "buildTransitive/CommunityToolkit.Mvvm.targets": {}
         }
       },
-      "log4net/3.2.0": {
+      "log4net/3.6.0": {
         "type": "package",
         "compile": {
           "lib/netstandard2.0/log4net.dll": {
@@ -205,10 +205,10 @@
         "lib/netstandard2.1/CommunityToolkit.Mvvm.xml"
       ]
     },
-    "log4net/3.2.0": {
-      "sha512": "f/iwZ8ToR8FFK0xE0ym4IUSPakuvF/PnXomgMXJs7jxqOGqFn984xtA5IQXBhWXBu61a3yU0XiJCZ3ltENtPRg==",
+    "log4net/3.6.0": {
+      "sha512": "LKkom1WX2wJWe7COrfGvQwaobvLrzxI2ky/IrEFyQlsmj/HGTy284fKiTqb1IusL7zozOgKlzAp56twVMyujBw==",
       "type": "package",
-      "path": "log4net/3.2.0",
+      "path": "log4net/3.6.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -219,7 +219,7 @@
         "lib/netstandard2.0/log4net.dll",
         "lib/netstandard2.0/log4net.pdb",
         "lib/netstandard2.0/log4net.xml",
-        "log4net.3.2.0.nupkg.sha512",
+        "log4net.3.6.0.nupkg.sha512",
         "log4net.nuspec",
         "package-icon.png"
       ]
@@ -357,7 +357,7 @@
       "CommunityToolkit.Mvvm >= 8.3.2",
       "NAudio >= 2.2.1",
       "TagLibSharp >= 2.3.0",
-      "log4net >= 3.2.0"
+      "log4net >= 3.6.0"
     ]
   },
   "packageFolders": {
@@ -406,7 +406,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net10.0-windows": {
@@ -427,7 +427,7 @@
           },
           "log4net": {
             "target": "Package",
-            "version": "[3.2.0, )"
+            "version": "[3.6.0, )"
           }
         },
         "imports": [
@@ -449,7 +449,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -742,17 +742,5 @@
         }
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Package 'log4net' 3.2.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-4f7c-pmjv-c25w",
-      "libraryId": "log4net",
-      "targetGraphs": [
-        "net10.0-windows"
-      ]
-    }
-  ]
+  }
 }

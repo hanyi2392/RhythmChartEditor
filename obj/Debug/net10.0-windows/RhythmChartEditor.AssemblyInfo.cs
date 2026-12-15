@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RhythmChartEditor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+159c73c05476b826e81d9bff97d24bc4146bf724")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+90a233a37d9cf9d57a8ddf962dcd792e493dcc75")]
 [assembly: System.Reflection.AssemblyProductAttribute("RhythmChartEditor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RhythmChartEditor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
