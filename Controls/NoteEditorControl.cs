@@ -111,6 +111,7 @@ public class NoteEditorControl : FrameworkElement
     private static readonly Dictionary<NoteType, Color> NoteColors = new()
     {
         { NoteType.HiHat,  Color.FromRgb(255, 230, 50)  },
+        { NoteType.HiHatOpen,  Color.FromRgb(255, 240, 60)  },
         { NoteType.Crash1, Color.FromRgb(255, 140, 50)  },
         { NoteType.Crash2, Color.FromRgb(255, 80, 50)   },
         { NoteType.Ride,   Color.FromRgb(200, 200, 50)  },

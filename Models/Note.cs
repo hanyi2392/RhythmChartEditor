@@ -6,7 +6,7 @@ namespace RhythmChartEditor.Models;
 public enum NoteType
 {
     // Lane 0: Cymbals
-    HiHat, Crash1, Crash2, Ride, Bell,
+    HiHat, HiHatOpen, Crash1, Crash2, Ride, Bell,
     // Lane 1: Toms
     HiTom, LowTom,
     // Lane 2: Snare
@@ -21,7 +21,7 @@ public static class NoteTypeExtensions
 {
     public static int GetLaneIndex(this NoteType type) => type switch
     {
-        NoteType.HiHat or NoteType.Crash1 or NoteType.Crash2
+        NoteType.HiHat or NoteType.HiHatOpen or NoteType.Crash1 or NoteType.Crash2
             or NoteType.Ride or NoteType.Bell => 0,
         NoteType.HiTom or NoteType.LowTom => 1,
         NoteType.Snare or NoteType.Rim => 2,
@@ -32,7 +32,8 @@ public static class NoteTypeExtensions
 
     public static string GetShortName(this NoteType type) => type switch
     {
-        NoteType.HiHat => "HH", NoteType.Crash1 => "C1", NoteType.Crash2 => "C2",
+        NoteType.HiHat => "HH", NoteType.HiHatOpen => "HO",
+        NoteType.Crash1 => "C1", NoteType.Crash2 => "C2",
         NoteType.Ride => "RD", NoteType.Bell => "BL",
         NoteType.HiTom => "HT", NoteType.LowTom => "LT",
         NoteType.Snare => "SN", NoteType.Rim => "RM",

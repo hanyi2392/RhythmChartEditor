@@ -51,6 +51,7 @@ public partial class MainWindow : Window
     private static string GetNoteColor(NoteType noteType) => noteType switch
     {
         NoteType.HiHat  => "#FFE632",
+        NoteType.HiHatOpen  => "#FFF642",
         NoteType.Crash1 => "#FF8C32",
         NoteType.Crash2 => "#FF5032",
         NoteType.Ride   => "#C8C832",

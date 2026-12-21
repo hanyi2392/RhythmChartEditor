@@ -24,10 +24,10 @@ public class MainViewModel : INotifyPropertyChanged
     // 주 키 바인딩: keyboard key → NoteType
     public Dictionary<Key, NoteType> KeyBindings { get; } = new()
     {
-        { Key.Q, NoteType.HiHat   }, { Key.W, NoteType.Crash1 },
-        { Key.E, NoteType.Crash2  }, { Key.R, NoteType.Ride   },
-        { Key.T, NoteType.Bell    },
-        { Key.Y, NoteType.HiTom  }, { Key.U, NoteType.LowTom },
+        { Key.Q, NoteType.HiHat   }, { Key.W, NoteType.HiHatOpen   }, { Key.E, NoteType.Crash1 },
+        { Key.R, NoteType.Crash2  }, { Key.T, NoteType.Ride   },
+        { Key.Y, NoteType.Bell    },
+        { Key.U, NoteType.HiTom  }, { Key.I, NoteType.LowTom },
         { Key.F, NoteType.Snare  }, { Key.G, NoteType.Rim    },
         { Key.V, NoteType.Floor  },
         { Key.Space, NoteType.Kick }, { Key.B, NoteType.Foot  },

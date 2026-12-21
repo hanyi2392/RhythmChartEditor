@@ -100,7 +100,7 @@ namespace RhythmChartEditor.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/RhythmChartEditor;component/views/settingwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/RhythmChartEditor;V1.0.0.0;component/views/settingwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\SettingWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

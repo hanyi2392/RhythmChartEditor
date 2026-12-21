@@ -186,6 +186,7 @@ namespace RhythmChartEditor.Views
         public string NoteTypeName => NoteType switch
         {
             NoteType.HiHat  => "하이햇",
+            NoteType.HiHatOpen  => "하이햇 오픈",
             NoteType.Crash1 => "크래시 1",
             NoteType.Crash2 => "크래시 2",
             NoteType.Ride   => "라이드",
